@@ -1,3 +1,60 @@
+netxms (7.0.6-1) stable; urgency=medium
+
+  * Multiple security fixes
+  * Data export tool can export events for included objects
+  * Delta calculation is not applied to computed DCIs
+  * Container auto-bind can no longer create loops between power domains, cooling zones or collectors
+  * Business services: change of DCI status threshold is applied to DCI checks instead of object checks
+  * EPP time filter: fixed day of week check for Sunday
+  * ICMP poller treats lost packet reported by proxy as loss instead of 10 second response time
+  * Configuration variable NetworkDeviceDrivers.BlackList is read correctly
+  * Network map link DCIs and dashboard status indicator work with delegated read access
+  * Web console: user input in pop-out windows resets session inactivity timer
+  * Redis subagent: connection is reset after connectionTTL expires
+  * Fixed bundled object tools export file
+  * Fixed possible server crash when client session ends while TCP port forwarding channel is being closed
+  * kpidirect module added to Windows build and server installer
+  * Fixed issues:
+  *   #4023 (Redis subagent connectionTTL is parsed but never used)
+  *   #4064 ("Go to Template DCI" silently does nothing when the source object is not found)
+  *   #4065 (Bundled object_tools.xml imports Tools::WakeUpNode as `$node..wakeUp()`)
+  *   #4068 (Console UI freezes on object selection: effective rights fetched synchronously on UI thread)
+  *   #4070 (DCI values on network map links not available to users with delegated (read-only map) access)
+  *   #4072 (Console UI blocks at startup downloading object tool icons; with background object sync the main window waits for the full sync)
+  *   #4073 (Object context menu leaks tool icon images on every opening)
+  *   #4074 (Out-of-bounds read in mobile device SESSIONS console output for Blowfish-128 sessions)
+  *   #4079 (Crazy timestamps on some DCIs)
+  *   #4080 (Console fails on invalid server-defined date/time format pattern)
+  *   #4081 (EPP time filter: Sunday is checked against the "day 31" bit)
+  *   #4082 (Interface ifTable suffix is not loaded from the database (inverted check))
+  *   #4083 (Changing business service DCI status threshold updates object checks instead of DCI checks)
+  *   #4084 (Condition DCI function "Sum" always returns null)
+  *   #4085 (WebAPI object tool update clears the "TCP tunnel to remote host" flag)
+  *   #4086 (Web service definitions: timeout documented in ms, used as seconds; WebAPI default is 30000 s)
+  *   #4089 (Data race on static bind-type array in WriteAuditRecord)
+  *   #4090 (Access point downSince is reset when moving between non-up states)
+  *   #4092 (ICMP poll via proxy records unreachable target as successful 10 second response)
+  *   #4094 (Remote control is offered to users without required rights and fails with I/O error)
+  *   #4097 (NullPointerException when saving state of SSH or local command output view of object tool with input fields)
+  *   #4099 (Clone of restored object tool output view executes tool without asking for masked input fields)
+  *   #4100 (Passwords entered in object tool input fields are written to audit log when tool is executed via WebAPI)
+  *   #4101 (Audit record of denied SSH command contains values of input fields, and macros are expanded before access check)
+  *   #4102 (Passwords entered in input fields of SSH object tool with output are written to audit log)
+  *   #4104 (Object and user deletion leaves rows in object_access_snapshot)
+  *   #4106 (Subnet name and synthetic mask flag are not saved after netmask correction)
+  *   #4108 (Server crash when client session ends while TCP port forwarding is in use)
+  *   #4112 (Log calls with severity and debug level mixed up: MySQL and MongoDB subagent configuration errors are not logged)
+  *   #4113 (ISC listener logs socket error with wrong string type when send fails)
+  *   #4114 (WebAPI: login with 2FA spends two password grace logins)
+  *   #4126 (WebAPI: alarm acknowledge, resolve and terminate answer 204 when the action was refused)
+  *   #4127 (WebAPI: alarm comments and events answer 200 with empty list on database failure)
+  *   #4129 (Web console: activity in pop-out windows does not reset inactivity timer)
+  *   #4132 (Dashboard Status Indicator (object) ignores Delegated read: shows [id] and wrong status)
+  *   #4134 (Clearing debug level of tag.ID or tag.* also clears level set on the tag itself)
+  *   #4135 (Message dumps and traces of mobile.session, sa, agent.tunnel and comm.* ignore debug level set on tag.ID or tag.*)
+
+ -- Alex Kirhenshtein <alk@netxms.org>  Tue, 01 Dec 2026 14:43:12 +0200
+
 netxms (7.0.5-1) stable; urgency=medium
 
   * nxdbmgr check: new referential integrity and logical consistency checks; duplicate subnets can be merged; "All" and "Skip" answers apply only to prompts of the same kind; per-object data tables are created outside of check transaction

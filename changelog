@@ -1,3 +1,257 @@
+netxms (7.1.0-1) stable; urgency=medium
+
+  * Device compliance assessment: compliance policies with conditions on firmware version, object attributes, stored device configuration, and NXSL scripts
+  * Vulnerable firmware detection using signed vulnerability advisory bundles (new command line tool nxbundle for building bundles)
+  * Network device drivers report firmware information
+  * DHCP server monitoring (Kea, dnsmasq, and Windows DHCP Server via agent; MikroTik, Cisco IOS, and Dell switches via network device drivers)
+  * BACnet support: data collection from BACnet/IP devices directly, through agent proxy, or through gateway node
+  * Reworked DCI anomaly detection (statistical engine with baseline for each time slot)
+  * Named DCI retention policies
+  * Grouping of DCIs by tag, origin, status, template, instance discovery prototype, or related object
+  * Aggregation on cluster for DCIs with instance discovery
+  * DCI unit "Uptime" renamed to "TimeSpan"
+  * Alarm flap detection
+  * Event processing policy rules can be moved to another chain
+  * Event processing policy rule no longer matches when its filtering script fails
+  * Link aggregation membership is read from devices and agents and shown in port and VLAN views
+  * Lane number for breakout (split) ports
+  * Link layer neighbor list is saved in database, so layer 2 topology is complete right after server restart
+  * New "Neighbors" view with raw neighbor records from all topology sources
+  * MIB walk uses SNMP GETBULK requests when supported by device
+  * Faster reading of switch forwarding database
+  * Device configuration backup over NETCONF for devices without driver-specific backup support
+  * Added driver for Waystream switches
+  * Support for HPE iLO 7 and iLO 8
+  * Uploaded MIB files override bundled modules with the same name
+  * Saved AI assistant chats
+  * New AI assistant tools check-connectivity and get-object-timeline
+  * AI assistant can create and update almost all types of dashboard elements
+  * MCP endpoint serves protocol revision 2026-07-28 and delivers AI skills via Skills extension
+  * Traffic observer: history charts, conversation map, and template for observation points
+  * Energy KPI engine for data center facilities
+  * Network map layers with visibility set by each user
+  * Drop-down list of map objects in network map search bar
+  * New dashboard element "scripted status indicator"
+  * Agent log file can be viewed or downloaded from management console
+  * Many new WebAPI endpoints (object change stream, SNMP walk, network path trace, agent policies, inventory, saved AI chats, and others)
+  * Authentication tokens can be restricted to web API scope
+  * OpenTelemetry export: resource attributes for location, power domain, cooling zone, and hardware identity; DCI tags as data point attributes
+  * FreeBSD, AIX, and Solaris agents provide metrics, lists, tables, and actions previously available only on Linux
+  * Zone awareness in Solaris agent
+  * Agent actions can be defined as configuration sections with individual execution timeout
+  * Web service custom requests return response headers and can bypass agent cache
+  * Agent host name and hardware ID can be embedded into server-issued agent certificates
+  * Optional check of agent tunnel source address against primary IP address of the node
+  * Agent communication is always encrypted (removed Agent.DefaultEncryptionPolicy, RequireEncryption, and node flag "Force encryption")
+  * OpenSSL 1.1.1 or newer is required for all components
+  * Dropped support of NXCP protocol version 1
+  * Values of secret server configuration variables are write-only
+  * User database sent to users without right to manage users contains only directory fields
+  * Network credentials of a zone can be read only by users with modify access to the zone
+  * Download of agent configuration from server is controlled by new server configuration variable Agent.EnableConfigDownload (off for new installations)
+  * NXSL file I/O functions require new system access right
+  * NXSL method Event.getParameter uses one-based indexes
+  * New NXSL function FormatTimeSpan replaces deprecated SecondsToUptime
+  * Improved NXSL interpreter performance
+  * Faster server startup on PostgreSQL with large number of data collection targets
+  * Server configuration variable Server.CommandOutputTimeout renamed to Client.ObjectTools.OutputTimeout
+  * Removed object status "Testing"
+  * Dropped support of Informix
+  * Compiler with C++14 support is required for building from sources
+  * Fixed issues:
+  *   #628 / NX-422 (Sparkling (flapping) alarms)
+  *   #987 / NX-777 (Ability to group DCIs into flat list (or tree structure?))
+  *   #2448 / NX-2241 (Display inherited responsible users in object's properties)
+  *   #2484 / NX-2277 (Keep and show raw topology data)
+  *   #2941 / NX-2738 (Allow user to specify scaling for rack dashboard element)
+  *   #3193 (Named DCI retention policies)
+  *   #3437 (Driver selection and binding for non-SNMP devices)
+  *   #3590 (Per-action execution timeout override)
+  *   #3607 (Add fifth coordinate (lane / sub-port) to interface physical location)
+  *   #3608 (Cisco Nexus driver misparses breakout (split port) interface names as FEX ports)
+  *   #3717 (Scripted status indicator dashboard element with list of items generated by NXSL script)
+  *   #3728 (Gate NXSL file I/O functions behind a system access right)
+  *   #3749 (Values substituted for $N in exec form commands can break element boundaries)
+  *   #3757 (Model link aggregation membership; show LAG members on Ports tab and in interface list)
+  *   #3799 (Beacon-based correlation: recovery events after network connectivity restore are not correlated)
+  *   #3807 (nxsl: Event.getParameter(index) is zero-based while $N, parameters[] and setParameter() are one-based)
+  *   #3835 (KPI engine increment 2: slot catalog, binding resolution, metering profile, proxy declarations and gap map)
+  *   #3839 (DHCP server monitoring)
+  *   #3842 (Network maps: element layers with visibility toggle)
+  *   #3866 (ICMP fallback in interface status poll can ping the wrong host and block node-down detection)
+  *   #3870 (Out-of-the-box object tool for viewing agent log)
+  *   #3878 (AI subsystem: streamline terminology (assistant/operator/task/worker, tool) and add parallel workers)
+  *   #3880 (AI tool get-object-timeline: unified chronological history of an object)
+  *   #3882 (AI tool check-connectivity: live DNS/ICMP/TCP reachability test from a node or the server)
+  *   #3886 (AI tool flags bitmask: hide AI-internal tools from MCP and send MCP tool annotations)
+  *   #3890 (Rework DCI anomaly detection: per-slot robust baselines + CUSUM drift detection replace per-poll isolation forest and LLM-only profile)
+  *   #3894 (Stop producing object status TESTING for interfaces)
+  *   #3902 (KPI engine increment 3: engine cycle, settlement, daily records, EED-2026 definition set and window derivation)
+  *   #3914 (OTLP export: location context resource attributes (facility, room, rack, zone))
+  *   #3915 (OTLP export: power chain and cooling zone resource attributes)
+  *   #3916 (OTLP export: correct resource identity for sensors, racks and facility objects)
+  *   #3917 (OTLP export: configurable service.name policy)
+  *   #3918 (OTLP metric export: DCI user and system tags as data point attributes)
+  *   #3920 (OTLP event forwarding: share resource attributes with metric export)
+  *   #3924 (Routing Table GUI times out on large SNMP tables — GETNEXT performance and cache refresh behaviour)
+  *   #3925 (Support SNMP GET-BULK for MIB walking)
+  *   #3932 (Rename DCI unit "Uptime" to "TimeSpan" and handle negative values)
+  *   #3939 (Do not allow builds without encryption support)
+  *   #3940 (Return response headers and allow cache bypass in CMD_WEB_SERVICE_CUSTOM_REQUEST)
+  *   #3948 (nxmc: move EPP rules to another chain; paste into empty chain not possible)
+  *   #3958 (Server.CommandOutputTimeout: rename to Client.ObjectTools.OutputTimeout, apply to agent and SSH command tools, fix description)
+  *   #3960 (Network map: drop-down list of map objects next to search field)
+  *   #3966 (Stored descriptions of UseFQDNForNodeNames, ResolveNames, OTLP.LogUnmatchedResources and SYS_IF_DELETED contradict the code)
+  *   #3985 (Uploaded MIB cannot override bundled module with the same name)
+  *   #4006 (MCP tools/call reports failed tool calls as successful unless the text starts with "Error:")
+  *   #4026 (WebSocket poll output keeps blocking on a stalled client while holding the poller lock)
+  *   #4039 (Integer configuration variables are stored without validation and parsed leniently)
+  *   #4042 (OTLP: instance discovery keys collide for distinct attribute sets, colliding series overwrite a single instance DCI)
+  *   #4048 (Generic NETCONF configuration backup fallback for devices without driver-specific backup support)
+  *   #4058 (Write-only secrets in server configuration variables)
+  *   #4061 (Package deployment creates jobs for unmanaged nodes)
+  *   #4062 (NXCP: limit CMD_LOAD_USER_DB, CMD_GET_SELECTED_USERS and user DB update notifications to directory fields for sessions without MANAGE_USERS)
+  *   #4067 (Firmware information for network devices: driver interface, normalized versions with per-platform comparison, storage, change event)
+  *   #4077 (Discovery conflict for access points with IP address)
+  *   #4111 (add additional context commands to mac address search)
+  *   #4115 (Link layer neighbor list is lost on server restart; layer 2 topology incomplete until topology poll completes)
+  *   #4116 (Device compliance policies: assessment module, condition evaluator, findings, local policies on firmware, object attributes and stored configuration)
+  *   #4117 (Vulnerable firmware detection: signed advisory bundles, matching of device firmware against vendor advisories, ingest tool)
+  *   #4119 (Wrong VLAN ID in switch forwarding database on devices where FDB ID differs from VLAN ID)
+  *   #4121 (FDB reader sends one SNMP request per forwarding database entry)
+  *   #4130 (Alarm actions treat subordinate alarms differently in nxmc and WebAPI)
+  *   #4137 (nxdbmgr -E check leaves database locked when a fix is required)
+  *   #4138 (WideStringFromMBStringSysLocale returns unterminated string when locale conversion fails)
+  *   #4139 (QueueBuffer violates the One Definition Rule in GCC LTO builds)
+  *   #4141 (Automatic binding cannot re-bind agent with expired certificate while server-initiated tunnel to the node is active)
+  *   #4144 (Automatic tunnel binding can select wrong node when several nodes have the same agent ID and hardware ID)
+  *   #4145 (Agent self-monitoring templates: auto-apply only essential DCIs)
+  *   #4149 (Agent: stored event with record ID 0 is never deleted and is sent again on each synchronization)
+  *   #4150 (MCP: deliver skills via Skills extension (SEP-2640), add server instructions, close spec conformance gaps)
+  *   #4151 (LLDP: remote port description not read for LLDP-V2-MIB and local port lookup on remote node never matches)
+  *   #4152 (Generic UNIX template creates file system DCIs for excluded file system types when FileSystem.Type cannot be read)
+  *   #4153 (Server console: filter for "show tunnels")
+  *   #4154 (Agent tunnel metadata is read unsynchronized while tunnel setup writes it)
+  *   #4155 (SYS_TUNNEL_HOST_DATA_MISMATCH is generated when replaced tunnel has not completed setup)
+  *   #4157 (Agent tunnels: optional hostname and hardware ID in server-issued agent certificates, validated on tunnel setup)
+  *   #4159 (macOS: tables on object overview page capture scrolling and bounce instead of scrolling the page)
+  *   #4160 (Object access snapshot for system user fails with "out of range for type bigint")
+  *   #4161 (Package deployment: configurable installation timeout, long-running installers fail on agent session timeout)
+  *   #4166 (GPS subagent retries serial port open every 30 ms instead of 30 s)
+  *   #4167 (Oracle.TableSpace.UsedPct and FreePct are registered as integer but return two decimals)
+  *   #4168 (dbquery: result set leak on empty result when AllowEmptyResultSet is off; DB.QueryStatus is unsigned but returns -1)
+  *   #4170 (File.FolderCount returns 1 when the path is a regular file)
+  *   #4171 (Agent reloads CRLs every 14.4 seconds: CRLReloadInterval (seconds) is used as milliseconds)
+  *   #4172 (Agent rejects a trusted self-signed server certificate when server certificate verification is on)
+  *   #4173 (Server listed in both UpgradeServers and ControlServers loses control access)
+  *   #4175 (SNMP trap proxy reports its listening port as trap source port, INFORM responses go to the wrong port)
+  *   #4177 (nxsnmpget and nxsnmpset use the -w value as milliseconds; nxsnmpwalk ignores -w)
+  *   #4178 (nxdbmgr option -x (ignore data migration errors) has no effect)
+  *   #4179 (nxethernetip GetTCPIPObject ? decrements the instance number instead of incrementing it)
+  *   #4181 (Windows server installer puts webhook.ncd into bin, Webhook notification driver is not loaded)
+  *   #4184 (Cluster auto-bind script hint names $cluster, the server sets only $container)
+  *   #4185 (Web management client ignores Objects.Maintenance.PredefinedPeriods)
+  *   #4186 (Agent metrics and tables with wrong registration metadata (type, description, instance columns))
+  *   #4187 (Typos in management client labels and nxwsget help)
+  *   #4188 (Server ICMP jitter is calculated against the first sample in the buffer instead of the previous sample)
+  *   #4189 (Network service type FTP can be selected but netsvc has no FTP check: service is always Critical)
+  *   #4190 (LDAP.SyncInterval is read only at server start but is not marked as requiring restart)
+  *   #4191 (Server configuration variables: restart flags, defaults and descriptions that do not agree with the code)
+  *   #4192 (SYS_TUNNEL_AGENT_ID_MISMATCH: tunnelAgentId and nodeAgentId parameters are swapped)
+  *   #4196 (SYS_SNMP_TRAP_FLOOD_ENDED is generated when trap rate drops before flood was detected)
+  *   #4197 (Event storm detector counts non-consecutive seconds above threshold towards EventStorm.Duration)
+  *   #4200 (Portech driver logs "Invalid sending mode" when mode is not set)
+  *   #4201 (Oxidized module reads custom attribute $oxidized.group but never sets it, so group is never sent)
+  *   #4202 (Server crash in business service prototype instance discovery when filter script fails for one instance and passes for a later one)
+  *   #4203 (Resolve of a single alarm over NXCP requires Terminate alarms right while bulk resolve and WebAPI require Update alarms)
+  *   #4205 (Server console: "show arp" prints FDB error text, "at" cannot accept a cron schedule, help omits several commands)
+  *   #4206 (WebAPI login logs "Password missing in login request" when the required license is not installed)
+  *   #4208 (NXSL GetSyslogRuleMatchCount does not validate the type of the rule name argument)
+  *   #4209 (NXSL SimilarityScore returns NaN for two empty strings)
+  *   #4210 (NXCP table tool execution refuses a user with "Configure object tools" who is not in the tool access list, WebAPI and the tool list allow it)
+  *   #4211 (NXSL: Interface.peerInterface and AccessPoint.peerInterface dereference a null node in the debug message when trusted object check is enabled)
+  *   #4212 (NXSL: Alarm.addComment() does not check the argument count and reads above the stack top when called without arguments)
+  *   #4214 (NXSL: applyTemplate(), Template.applyTo() and writeMaintenanceJournal() report success and write a success audit record when the operation failed)
+  *   #4215 (String::split() loses the input when the string is shorter than the separator (NXSL "a".split(";;") returns an empty array))
+  *   #4216 (NXSL: FILE.writeLine("") does not write the line terminator)
+  *   #4217 (NXSL: Array.join() drops separators after leading empty elements and doubles them before nested arrays)
+  *   #4218 (NXSL: InetAddress.inRange() excludes an address equal to a range limit when the mask lengths differ)
+  *   #4219 (GeoLocation.isValid is true for coordinates out of range)
+  *   #4220 (NXSL: DiscoveredNode is* attributes are integers, not booleans; Node.getWebService() reports "not integer" for a non-string argument)
+  *   #4221 (EPP: a rule matches when its filtering script fails (runtime error or load failure))
+  *   #4222 (Hook::RegisterForConfigurationBackup: runtime error is not reported when the node is already registered)
+  *   #4223 (Script runtime errors are not reported for SNMP trap transformation scripts and DCI summary table filters)
+  *   #4225 (Dashboard element Object Tools: tool button for a container, subnet or cluster throws ClassCastException)
+  *   #4226 (Dashboard table DCI chart elements ignore the configured drill-down object)
+  *   #4227 (Node property "Force encryption" (agent) has no effect: the flag is stored but never used)
+  *   #4228 (Routing table view: NPE on route without next hop)
+  *   #4229 (Line chart: date-only X axis labels for long time ranges)
+  *   #4230 (Agent communication always encrypted; Agent.DefaultEncryptionPolicy and RequireEncryption removed)
+  *   #4231 (Notification channel driver nxagent leaks an RSA key on every message)
+  *   #4232 (Network service objects: status of uncheckable service shown as Critical; console does not handle service types TLS, POP3S, SMTPS)
+  *   #4233 (Right-clicking the column opens two overlapping menus, with the front one blocking the back.)
+  *   #4235 (KPI engine increment 4: energy attribute ledger, ledger qualification and annual snapshots)
+  *   #4236 (AI file management tools: wrong path restriction in skill instructions, read-file requests path expansion, list-files cannot list root folders)
+  *   #4237 (devbackup: node shows as registered for configuration backup when its driver has no backup support)
+  *   #4238 (Concurrent LDAP synchronizations can disable users that the other one created)
+  *   #4239 (LDAP synchronization in progress at shutdown can write to the user database after it is saved and cleaned up)
+  *   #4240 (Prometheus remote write receiver has no request size or connection limits)
+  *   #4241 (NXSL: a runtime error caught inside function call arguments leaves the argument frame open; after 1024 such errors every call fails with error 39)
+  *   #4242 (Agent policy create, update and delete in template are not written to audit log)
+  *   #4244 (Template removed with "keep DCIs" is bound again after server restart)
+  *   #4246 (nxmc web: graph template from object Graphs menu fails with "Invalid thread access")
+  *   #4247 (SSH subagent: SSH.CheckShellChannel does not match prompt that starts with CR (Cisco ASA))
+  *   #4248 (SNMP routing table: IPv4 routes from ipCidrRouteTable ignored when inetCidrRouteTable has only IPv6 routes)
+  *   #4249 (is dificult to see the chat because of dark letters on top of a dark background)
+  *   #4252 (Web UI: Find bar in file viewers does not search)
+  *   #4253 (Waystream MS8000 switches not detected as bridges despite working SNMP FDB)
+  *   #4254 (Server deadlock between configuration poll, status poll scheduling and container auto-unbind on Windows)
+  *   #4257 (nxmc: pinned object tool views fail to restore when a target node was deleted)
+  *   #4258 (NObject::getCustomAttribute copies attribute value after releasing lock (use-after-free on concurrent set/delete))
+  *   #4259 (Oxidized backup IDs are list indexes that shift when a new version arrives; restore can push a different revision)
+  *   #4260 (File viewer: exception when an update ends with ESC)
+  *   #4261 (Possible server deadlock between node IP address change and agent reconnect)
+  *   #4262 (Object change notifications run under the object properties lock and can read the parent list)
+  *   #4263 (Opposite relation lock nesting in object deletion and child traversal can deadlock the server)
+  *   #4264 (Custom attribute propagation can deadlock with deletion of a child object)
+  *   #4265 (Managing an object can block on its own child list lock during status recalculation)
+  *   #4266 (Cluster status poll can overrun resource tracking arrays when cluster resources change during the poll)
+  *   #4268 (Agent file monitor sends data again when file grows by more than 64 KB between polls)
+  *   #4270 (Server activation waits for Oxidized backup status of every registered node)
+  *   #4271 (Web console text viewer counts a line twice after append at line start)
+  *   #4272 (Server drops all agent events from a node until restart after it accepted an event ID from an agent with its clock ahead)
+  *   #4273 (Package deployment: readable failure reason for wusa error codes)
+  *   #4274 (nx-collect-server-diag.cmd: -P does not prompt for the password)
+  *   #4275 (Database process templates: service-down thresholds can never activate)
+  *   #4277 (Optional check of agent tunnel source address against node primary IP address)
+  *   #4279 (Slow server startup on PostgreSQL: 4 table existence queries per data collection target)
+  *   #4280 (802.1X events send the interface object ID in the interfaceIndex parameter)
+  *   #4283 (NXSL: switch statement leaks values on each case comparison until VM is destroyed)
+  *   #4284 (NXSL performance optimization)
+  *   #4286 (AI assistant: saved chats (persistent per-user chat history, reopen and continue))
+  *   #4288 (Desktop remote control does not pass Shift (types lowercase))
+  *   #4289 (Improving FreeBSD agent: fix defects and close functionality gaps with Linux subagent)
+  *   #4292 (nxdbmgr truncates descriptions of new configuration variables to 255 characters on database upgrade)
+  *   #4293 (Improving AIX agent: fix defects and close functionality gaps with Linux subagent)
+  *   #4297 (netxmsd started with -q does not stop on SIGTERM: shutdown hangs at "Waiting for listener threads to stop")
+  *   #4302 (Improving AI assistant dashboard editing skill)
+  *   #4303 (Switch Solaris builds from Oracle Developer Studio to GCC)
+  *   #4308 (Agent leaks a file descriptor for each rejected named pipe connection (UNIX))
+  *   #4309 ([7.0.6] odbc.ddr + ODBC Driver 18 (SQL Server) truncates Chinese strings in software_inventory, causing PK violation and blocking Syncer)
+  *   #4313 (TimescaleDB storage class migration: spurious tasks on DCI creation, data left in intermediate class, duplicates in idata view)
+  *   #4314 (Improving Solaris agent: fix defects and close functionality gaps with Linux subagent)
+  *   #4315 (Passive discovery and web API requests are processed before server initialization is completed)
+  *   #4316 (Improving HPE iLO support: iLO 7 and iLO 8 detection, precise firmware version)
+  *   #4318 (BACnet support)
+  *   #4319 (Traffic observer: history charts, conversation map and observation point template)
+  *   #4320 (KPI engine increment 5: client, WebAPI and scripting access to KPI data)
+  *   #4325 (NXSL: "continue" from "switch" and "return" inside "foreach" can leave data stack in wrong state)
+  *   #4327 (Inherited custom attribute is not removed after unlink from parent if it is defined higher in the hierarchy)
+  *   #4334 (AI assistant skill for energy KPI measurement setup (find meter DCIs, bind them to KPI slots, metering profile, declarations, proxies, computation))
+  *   #4335 (Pushed DCI values can be processed twice after agent reconnect when external subagent also pushes data)
+
+ -- Alex Kirhenshtein <alk@netxms.org>  Wed, 23 Dec 2026 15:36:13 +0200
+
 netxms (7.0.4-1) stable; urgency=medium
 
   * Server UDP receivers (syslog, SNMP trap receiver, built-in SNMP agent) bind every address from ListenAddress list instead of falling back to loopback

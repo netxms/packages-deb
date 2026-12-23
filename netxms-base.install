@@ -5,6 +5,7 @@ usr/bin/nxgenguid
 usr/bin/nxping
 usr/lib/*/libethernetip.so.*
 usr/lib/*/libnetxms.so.*
+usr/lib/*/libnxbacnet.so.*
 usr/lib/*/libnxclient.so.*
 usr/lib/*/libnxdb.so.*
 usr/lib/*/libnxnetconf.so.*

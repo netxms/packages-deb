@@ -2,6 +2,8 @@ usr/bin/netxmsd
 usr/bin/nxaction
 usr/bin/nxadm
 usr/bin/nxap
+usr/bin/nxbacnet
+usr/bin/nxbundle
 usr/bin/nxdbmgr
 usr/bin/nxdownload
 usr/bin/nxethernetip

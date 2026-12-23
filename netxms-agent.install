@@ -12,10 +12,12 @@ usr/lib/*/netxms/aifileops.nsm
 usr/lib/*/netxms/bind9.nsm
 usr/lib/*/netxms/dbquery.nsm
 usr/lib/*/netxms/devemu.nsm
+usr/lib/*/netxms/dnsmasq.nsm
 usr/lib/*/netxms/ds18x20.nsm
 usr/lib/*/netxms/entsoe.nsm
 usr/lib/*/netxms/filemgr.nsm
 usr/lib/*/netxms/gps.nsm
+usr/lib/*/netxms/kea.nsm
 usr/lib/*/netxms/linux.nsm
 usr/lib/*/netxms/lmsensors.nsm
 usr/lib/*/netxms/logwatch.nsm

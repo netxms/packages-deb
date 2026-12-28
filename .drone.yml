@@ -50,6 +50,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=bullseye && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -74,6 +75,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=bookworm && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -98,6 +100,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=trixie && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -122,6 +125,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=focal && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -146,6 +150,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=jammy && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -170,6 +175,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=noble && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -211,6 +217,13 @@ name: build-arm64
 
 platform:
   arch: arm64
+
+# Disabled for push builds until both are done:
+# - libnxmodbus-dev and libnxjemalloc-dev are published for arm64
+# - upload no longer deletes amd64 packages (shared destination with delete: true)
+trigger:
+  event:
+    - promote
 
 volumes:
   - name: m2-repo-bullseye
@@ -256,6 +269,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=bullseye && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -280,6 +294,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=bookworm && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -304,6 +319,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=trixie && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -328,6 +344,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=focal && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -352,6 +369,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=jammy && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -376,6 +394,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=noble && cd ..
+      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -431,9 +450,8 @@ trigger:
 
 depends_on:
   - build-amd64
-  - build-arm64
 ---
 kind: signature
-hmac: ca3a9fb68efdb821534b699789a964359c87aa0a202a13e70db41ccb2f84a832
+hmac: 36c38fa5db2299481a7b39d393fa260eb1d0bb8e12fd8f9630e2069335216291
 
 ...

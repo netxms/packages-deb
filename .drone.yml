@@ -44,7 +44,7 @@ steps:
       - cp -a netxms_$V.orig.tar.gz BUILD-bookworm/
       - cd BUILD-bookworm/netxms-$V
       - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=bookworm && cd ..
       - sed -i '1s/)/+bookworm)/' debian/changelog
@@ -70,7 +70,7 @@ steps:
       - cp -a netxms_$V.orig.tar.gz BUILD-trixie/
       - cd BUILD-trixie/netxms-$V
       - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=trixie && cd ..
       - sed -i '1s/)/+trixie)/' debian/changelog
@@ -96,7 +96,7 @@ steps:
       - cp -a netxms_$V.orig.tar.gz BUILD-resolute/
       - cd BUILD-resolute/netxms-$V
       - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=resolute && cd ..
       - sed -i '1s/)/+resolute)/' debian/changelog
@@ -122,7 +122,7 @@ steps:
       - cp -a netxms_$V.orig.tar.gz BUILD-jammy/
       - cd BUILD-jammy/netxms-$V
       - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=jammy && cd ..
       - sed -i '1s/)/+jammy)/' debian/changelog
@@ -148,7 +148,7 @@ steps:
       - cp -a netxms_$V.orig.tar.gz BUILD-noble/
       - cd BUILD-noble/netxms-$V
       - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=noble && cd ..
       - sed -i '1s/)/+noble)/' debian/changelog
@@ -239,7 +239,7 @@ steps:
       - cp -a netxms_$V.orig.tar.gz BUILD-bookworm/
       - cd BUILD-bookworm/netxms-$V
       - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=bookworm && cd ..
       - sed -i '1s/)/+bookworm)/' debian/changelog
@@ -265,7 +265,7 @@ steps:
       - cp -a netxms_$V.orig.tar.gz BUILD-trixie/
       - cd BUILD-trixie/netxms-$V
       - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=trixie && cd ..
       - sed -i '1s/)/+trixie)/' debian/changelog
@@ -291,7 +291,7 @@ steps:
       - cp -a netxms_$V.orig.tar.gz BUILD-resolute/
       - cd BUILD-resolute/netxms-$V
       - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=resolute && cd ..
       - sed -i '1s/)/+resolute)/' debian/changelog
@@ -317,7 +317,7 @@ steps:
       - cp -a netxms_$V.orig.tar.gz BUILD-jammy/
       - cd BUILD-jammy/netxms-$V
       - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=jammy && cd ..
       - sed -i '1s/)/+jammy)/' debian/changelog
@@ -343,7 +343,7 @@ steps:
       - cp -a netxms_$V.orig.tar.gz BUILD-noble/
       - cd BUILD-noble/netxms-$V
       - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=noble && cd ..
       - sed -i '1s/)/+noble)/' debian/changelog
@@ -404,6 +404,6 @@ depends_on:
   - build-amd64
 ---
 kind: signature
-hmac: e2366baa0c1f69479b1799ad79ddc793b4ac9f1e6b246f3831c19bc732eb43eb
+hmac: 6381583478e0a053a318159f0991cb51794f2f88ce679fc49c681fe2fe14579d
 
 ...

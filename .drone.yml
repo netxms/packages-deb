@@ -7,18 +7,15 @@ platform:
   arch: amd64
 
 volumes:
-  - name: m2-repo-bullseye
-    host:
-      path: /cache/m2-repo/bullseye
   - name: m2-repo-bookworm
     host:
       path: /cache/m2-repo/bookworm
   - name: m2-repo-trixie
     host:
       path: /cache/m2-repo/trixie
-  - name: m2-repo-focal
+  - name: m2-repo-resolute
     host:
-      path: /cache/m2-repo/focal
+      path: /cache/m2-repo/resolute
   - name: m2-repo-jammy
     host:
       path: /cache/m2-repo/jammy
@@ -35,31 +32,6 @@ steps:
       - /build.sh release-$V
       - mv netxms/netxms-$V.tar.gz netxms_$V.orig.tar.gz
       - rm -rf netxms
-  - name: build-bullseye
-    image: ghcr.io/netxms/builder-deb:bullseye
-    volumes:
-      - name: m2-repo-bullseye
-        path: /m2-repo
-    commands:
-      - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
-      - mkdir -p BUILD-bullseye
-      - tar xzf netxms_$V.orig.tar.gz -C BUILD-bullseye
-      - cp -a netxms_$V.orig.tar.gz BUILD-bullseye/
-      - cd BUILD-bullseye/netxms-$V
-      - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
-      - cp -a ../../config ../../source ../../patches debian/
-      - cd debian && make DIST=bullseye && cd ..
-      - apt-get update
-      - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
-      - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
-      - dpkg-buildpackage --no-sign
-      - cd ../..
-      - mkdir -p DEBS/bullseye
-      - mv BUILD-bullseye/*.deb DEBS/bullseye/
-      - rm -rf BUILD-bullseye
-    depends_on:
-      - make-dist
   - name: build-bookworm
     image: ghcr.io/netxms/builder-deb:bookworm
     volumes:
@@ -75,6 +47,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=bookworm && cd ..
+      - sed -i '1s/)/+bookworm)/' debian/changelog
       - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
@@ -100,6 +73,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=trixie && cd ..
+      - sed -i '1s/)/+trixie)/' debian/changelog
       - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
@@ -110,29 +84,30 @@ steps:
       - rm -rf BUILD-trixie
     depends_on:
       - make-dist
-  - name: build-focal
-    image: ghcr.io/netxms/builder-deb:focal
+  - name: build-resolute
+    image: ghcr.io/netxms/builder-deb:resolute
     volumes:
-      - name: m2-repo-focal
+      - name: m2-repo-resolute
         path: /m2-repo
     commands:
       - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
-      - mkdir -p BUILD-focal
-      - tar xzf netxms_$V.orig.tar.gz -C BUILD-focal
-      - cp -a netxms_$V.orig.tar.gz BUILD-focal/
-      - cd BUILD-focal/netxms-$V
+      - mkdir -p BUILD-resolute
+      - tar xzf netxms_$V.orig.tar.gz -C BUILD-resolute
+      - cp -a netxms_$V.orig.tar.gz BUILD-resolute/
+      - cd BUILD-resolute/netxms-$V
       - mkdir -p debian
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
-      - cd debian && make DIST=focal && cd ..
+      - cd debian && make DIST=resolute && cd ..
+      - sed -i '1s/)/+resolute)/' debian/changelog
       - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
       - cd ../..
-      - mkdir -p DEBS/focal
-      - mv BUILD-focal/*.deb DEBS/focal/
-      - rm -rf BUILD-focal
+      - mkdir -p DEBS/resolute
+      - mv BUILD-resolute/*.deb DEBS/resolute/
+      - rm -rf BUILD-resolute
     depends_on:
       - make-dist
   - name: build-jammy
@@ -150,6 +125,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=jammy && cd ..
+      - sed -i '1s/)/+jammy)/' debian/changelog
       - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
@@ -175,6 +151,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=noble && cd ..
+      - sed -i '1s/)/+noble)/' debian/changelog
       - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
@@ -203,10 +180,9 @@ steps:
       delete: true
       extra: --verbose --chmod=Dg+w,Fg+w
     depends_on:
-      - build-bullseye
       - build-bookworm
       - build-trixie
-      - build-focal
+      - build-resolute
       - build-jammy
       - build-noble
 
@@ -226,18 +202,15 @@ trigger:
     - promote
 
 volumes:
-  - name: m2-repo-bullseye
-    host:
-      path: /cache/m2-repo/bullseye
   - name: m2-repo-bookworm
     host:
       path: /cache/m2-repo/bookworm
   - name: m2-repo-trixie
     host:
       path: /cache/m2-repo/trixie
-  - name: m2-repo-focal
+  - name: m2-repo-resolute
     host:
-      path: /cache/m2-repo/focal
+      path: /cache/m2-repo/resolute
   - name: m2-repo-jammy
     host:
       path: /cache/m2-repo/jammy
@@ -254,31 +227,6 @@ steps:
       - /build.sh release-$V
       - mv netxms/netxms-$V.tar.gz netxms_$V.orig.tar.gz
       - rm -rf netxms
-  - name: build-bullseye
-    image: ghcr.io/netxms/builder-deb:bullseye
-    volumes:
-      - name: m2-repo-bullseye
-        path: /m2-repo
-    commands:
-      - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
-      - mkdir -p BUILD-bullseye
-      - tar xzf netxms_$V.orig.tar.gz -C BUILD-bullseye
-      - cp -a netxms_$V.orig.tar.gz BUILD-bullseye/
-      - cd BUILD-bullseye/netxms-$V
-      - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
-      - cp -a ../../config ../../source ../../patches debian/
-      - cd debian && make DIST=bullseye && cd ..
-      - apt-get update
-      - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
-      - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
-      - dpkg-buildpackage --no-sign
-      - cd ../..
-      - mkdir -p DEBS/bullseye
-      - mv BUILD-bullseye/*.deb DEBS/bullseye/
-      - rm -rf BUILD-bullseye
-    depends_on:
-      - make-dist
   - name: build-bookworm
     image: ghcr.io/netxms/builder-deb:bookworm
     volumes:
@@ -294,6 +242,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=bookworm && cd ..
+      - sed -i '1s/)/+bookworm)/' debian/changelog
       - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
@@ -319,6 +268,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=trixie && cd ..
+      - sed -i '1s/)/+trixie)/' debian/changelog
       - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
@@ -329,29 +279,30 @@ steps:
       - rm -rf BUILD-trixie
     depends_on:
       - make-dist
-  - name: build-focal
-    image: ghcr.io/netxms/builder-deb:focal
+  - name: build-resolute
+    image: ghcr.io/netxms/builder-deb:resolute
     volumes:
-      - name: m2-repo-focal
+      - name: m2-repo-resolute
         path: /m2-repo
     commands:
       - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
-      - mkdir -p BUILD-focal
-      - tar xzf netxms_$V.orig.tar.gz -C BUILD-focal
-      - cp -a netxms_$V.orig.tar.gz BUILD-focal/
-      - cd BUILD-focal/netxms-$V
+      - mkdir -p BUILD-resolute
+      - tar xzf netxms_$V.orig.tar.gz -C BUILD-resolute
+      - cp -a netxms_$V.orig.tar.gz BUILD-resolute/
+      - cd BUILD-resolute/netxms-$V
       - mkdir -p debian
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
-      - cd debian && make DIST=focal && cd ..
+      - cd debian && make DIST=resolute && cd ..
+      - sed -i '1s/)/+resolute)/' debian/changelog
       - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
       - cd ../..
-      - mkdir -p DEBS/focal
-      - mv BUILD-focal/*.deb DEBS/focal/
-      - rm -rf BUILD-focal
+      - mkdir -p DEBS/resolute
+      - mv BUILD-resolute/*.deb DEBS/resolute/
+      - rm -rf BUILD-resolute
     depends_on:
       - make-dist
   - name: build-jammy
@@ -369,6 +320,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=jammy && cd ..
+      - sed -i '1s/)/+jammy)/' debian/changelog
       - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
@@ -394,6 +346,7 @@ steps:
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages debian/
       - cp -a ../../config ../../source ../../patches debian/
       - cd debian && make DIST=noble && cd ..
+      - sed -i '1s/)/+noble)/' debian/changelog
       - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
@@ -422,10 +375,9 @@ steps:
       delete: true
       extra: --verbose --chmod=Dg+w,Fg+w
     depends_on:
-      - build-bullseye
       - build-bookworm
       - build-trixie
-      - build-focal
+      - build-resolute
       - build-jammy
       - build-noble
 
@@ -452,6 +404,6 @@ depends_on:
   - build-amd64
 ---
 kind: signature
-hmac: 36c38fa5db2299481a7b39d393fa260eb1d0bb8e12fd8f9630e2069335216291
+hmac: e2366baa0c1f69479b1799ad79ddc793b4ac9f1e6b246f3831c19bc732eb43eb
 
 ...

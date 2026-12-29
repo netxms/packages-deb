@@ -176,7 +176,7 @@ steps:
       key:
         from_secret: deploy_key
       source: DEBS/
-      destination: /staging/deb
+      destination: /deb
       delete: true
       extra: --verbose --chmod=Dg+w,Fg+w
     depends_on:
@@ -371,7 +371,7 @@ steps:
       key:
         from_secret: deploy_key
       source: DEBS/
-      destination: /staging/deb
+      destination: /deb
       delete: true
       extra: --verbose --chmod=Dg+w,Fg+w
     depends_on:
@@ -404,6 +404,6 @@ depends_on:
   - build-amd64
 ---
 kind: signature
-hmac: 6381583478e0a053a318159f0991cb51794f2f88ce679fc49c681fe2fe14579d
+hmac: 937dd74944ce987de9f52247611bf2b0fc15f2dff442d3402e64a960d5b0427b
 
 ...

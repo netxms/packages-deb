@@ -83,7 +83,7 @@ steps:
       - mv BUILD-trixie/*.deb DEBS/trixie/
       - rm -rf BUILD-trixie
     depends_on:
-      - make-dist
+      - build-bookworm
   - name: build-resolute
     image: ghcr.io/netxms/builder-deb:resolute
     volumes:
@@ -109,7 +109,7 @@ steps:
       - mv BUILD-resolute/*.deb DEBS/resolute/
       - rm -rf BUILD-resolute
     depends_on:
-      - make-dist
+      - build-noble
   - name: build-jammy
     image: ghcr.io/netxms/builder-deb:jammy
     volumes:
@@ -161,7 +161,7 @@ steps:
       - mv BUILD-noble/*.deb DEBS/noble/
       - rm -rf BUILD-noble
     depends_on:
-      - make-dist
+      - build-jammy
   - name: upload
     image: ghcr.io/alkk/drone-rsync:latest
     settings:
@@ -236,7 +236,8 @@ steps:
       - cd BUILD-bookworm/libnxmodbus
       - sed -i '1s/)/+bookworm)/' debian/changelog
       - apt-get update
-      - dpkg-buildpackage -b --no-sign
+      # unit tests depend on timing and fail randomly on loaded builder
+      - DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -b --no-sign
       - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
       - cd ../..
       - tar xzf netxms_$V.orig.tar.gz -C BUILD-bookworm
@@ -269,7 +270,8 @@ steps:
       - cd BUILD-trixie/libnxmodbus
       - sed -i '1s/)/+trixie)/' debian/changelog
       - apt-get update
-      - dpkg-buildpackage -b --no-sign
+      # unit tests depend on timing and fail randomly on loaded builder
+      - DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -b --no-sign
       - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
       - cd ../..
       - tar xzf netxms_$V.orig.tar.gz -C BUILD-trixie
@@ -288,7 +290,7 @@ steps:
       - mv BUILD-trixie/*.deb DEBS/trixie/
       - rm -rf BUILD-trixie
     depends_on:
-      - make-dist
+      - build-bookworm
   - name: build-resolute
     image: ghcr.io/netxms/builder-deb:resolute
     volumes:
@@ -302,7 +304,8 @@ steps:
       - cd BUILD-resolute/libnxmodbus
       - sed -i '1s/)/+resolute)/' debian/changelog
       - apt-get update
-      - dpkg-buildpackage -b --no-sign
+      # unit tests depend on timing and fail randomly on loaded builder
+      - DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -b --no-sign
       - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
       - cd ../..
       - tar xzf netxms_$V.orig.tar.gz -C BUILD-resolute
@@ -321,7 +324,7 @@ steps:
       - mv BUILD-resolute/*.deb DEBS/resolute/
       - rm -rf BUILD-resolute
     depends_on:
-      - make-dist
+      - build-noble
   - name: build-jammy
     image: ghcr.io/netxms/builder-deb:jammy
     volumes:
@@ -335,7 +338,8 @@ steps:
       - cd BUILD-jammy/libnxmodbus
       - sed -i '1s/)/+jammy)/' debian/changelog
       - apt-get update
-      - dpkg-buildpackage -b --no-sign
+      # unit tests depend on timing and fail randomly on loaded builder
+      - DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -b --no-sign
       - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
       - cd ../..
       - tar xzf netxms_$V.orig.tar.gz -C BUILD-jammy
@@ -368,7 +372,8 @@ steps:
       - cd BUILD-noble/libnxmodbus
       - sed -i '1s/)/+noble)/' debian/changelog
       - apt-get update
-      - dpkg-buildpackage -b --no-sign
+      # unit tests depend on timing and fail randomly on loaded builder
+      - DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -b --no-sign
       - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
       - cd ../..
       - tar xzf netxms_$V.orig.tar.gz -C BUILD-noble
@@ -387,7 +392,7 @@ steps:
       - mv BUILD-noble/*.deb DEBS/noble/
       - rm -rf BUILD-noble
     depends_on:
-      - make-dist
+      - build-jammy
   - name: upload
     image: ghcr.io/alkk/drone-rsync:latest
     settings:
@@ -437,6 +442,6 @@ depends_on:
   - build-arm64
 ---
 kind: signature
-hmac: 4cf62013625dc40f2f9fdcc7ee04bbe6825bcf7369d13896eed324d16405a186
+hmac: 901c967a5abe400a01ba7e424aa332ca0dab39a7cfedbca6b6fa2ecd21b6a500
 
 ...

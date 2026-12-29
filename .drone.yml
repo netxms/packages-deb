@@ -178,7 +178,8 @@ steps:
       source: DEBS/
       destination: /deb
       delete: true
-      extra: --verbose --chmod=Dg+w,Fg+w
+      # both pipelines share destination; excluded files are also protected from delete
+      extra: --verbose --chmod=Dg+w,Fg+w --exclude=*_arm64.deb
     depends_on:
       - build-bookworm
       - build-trixie
@@ -193,13 +194,6 @@ name: build-arm64
 
 platform:
   arch: arm64
-
-# Disabled for push builds until both are done:
-# - libnxmodbus-dev and libnxjemalloc-dev are published for arm64
-# - upload no longer deletes amd64 packages (shared destination with delete: true)
-trigger:
-  event:
-    - promote
 
 volumes:
   - name: m2-repo-bookworm
@@ -227,6 +221,8 @@ steps:
       - /build.sh release-$V
       - mv netxms/netxms-$V.tar.gz netxms_$V.orig.tar.gz
       - rm -rf netxms
+      - git clone -q https://github.com/netxms/libmodbus.git
+      - git -C libmodbus checkout -q 84c32c236097e114c26b07ecd424fbc7c28366e4
   - name: build-bookworm
     image: ghcr.io/netxms/builder-deb:bookworm
     volumes:
@@ -235,15 +231,22 @@ steps:
     commands:
       - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
       - mkdir -p BUILD-bookworm
+      # libnxmodbus is not published for arm64, so it is built and shipped together with NetXMS
+      - cp -a libmodbus BUILD-bookworm/libnxmodbus
+      - cd BUILD-bookworm/libnxmodbus
+      - sed -i '1s/)/+bookworm)/' debian/changelog
+      - apt-get update
+      - dpkg-buildpackage -b --no-sign
+      - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
+      - cd ../..
       - tar xzf netxms_$V.orig.tar.gz -C BUILD-bookworm
       - cp -a netxms_$V.orig.tar.gz BUILD-bookworm/
       - cd BUILD-bookworm/netxms-$V
       - mkdir -p debian
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
-      - cd debian && make DIST=bookworm && cd ..
+      - cd debian && make DIST=bookworm PROFILE=arm64 && cd ..
       - sed -i '1s/)/+bookworm)/' debian/changelog
-      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -261,15 +264,22 @@ steps:
     commands:
       - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
       - mkdir -p BUILD-trixie
+      # libnxmodbus is not published for arm64, so it is built and shipped together with NetXMS
+      - cp -a libmodbus BUILD-trixie/libnxmodbus
+      - cd BUILD-trixie/libnxmodbus
+      - sed -i '1s/)/+trixie)/' debian/changelog
+      - apt-get update
+      - dpkg-buildpackage -b --no-sign
+      - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
+      - cd ../..
       - tar xzf netxms_$V.orig.tar.gz -C BUILD-trixie
       - cp -a netxms_$V.orig.tar.gz BUILD-trixie/
       - cd BUILD-trixie/netxms-$V
       - mkdir -p debian
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
-      - cd debian && make DIST=trixie && cd ..
+      - cd debian && make DIST=trixie PROFILE=arm64 && cd ..
       - sed -i '1s/)/+trixie)/' debian/changelog
-      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -287,15 +297,22 @@ steps:
     commands:
       - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
       - mkdir -p BUILD-resolute
+      # libnxmodbus is not published for arm64, so it is built and shipped together with NetXMS
+      - cp -a libmodbus BUILD-resolute/libnxmodbus
+      - cd BUILD-resolute/libnxmodbus
+      - sed -i '1s/)/+resolute)/' debian/changelog
+      - apt-get update
+      - dpkg-buildpackage -b --no-sign
+      - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
+      - cd ../..
       - tar xzf netxms_$V.orig.tar.gz -C BUILD-resolute
       - cp -a netxms_$V.orig.tar.gz BUILD-resolute/
       - cd BUILD-resolute/netxms-$V
       - mkdir -p debian
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
-      - cd debian && make DIST=resolute && cd ..
+      - cd debian && make DIST=resolute PROFILE=arm64 && cd ..
       - sed -i '1s/)/+resolute)/' debian/changelog
-      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -313,15 +330,22 @@ steps:
     commands:
       - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
       - mkdir -p BUILD-jammy
+      # libnxmodbus is not published for arm64, so it is built and shipped together with NetXMS
+      - cp -a libmodbus BUILD-jammy/libnxmodbus
+      - cd BUILD-jammy/libnxmodbus
+      - sed -i '1s/)/+jammy)/' debian/changelog
+      - apt-get update
+      - dpkg-buildpackage -b --no-sign
+      - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
+      - cd ../..
       - tar xzf netxms_$V.orig.tar.gz -C BUILD-jammy
       - cp -a netxms_$V.orig.tar.gz BUILD-jammy/
       - cd BUILD-jammy/netxms-$V
       - mkdir -p debian
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
-      - cd debian && make DIST=jammy && cd ..
+      - cd debian && make DIST=jammy PROFILE=arm64 && cd ..
       - sed -i '1s/)/+jammy)/' debian/changelog
-      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -339,15 +363,22 @@ steps:
     commands:
       - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
       - mkdir -p BUILD-noble
+      # libnxmodbus is not published for arm64, so it is built and shipped together with NetXMS
+      - cp -a libmodbus BUILD-noble/libnxmodbus
+      - cd BUILD-noble/libnxmodbus
+      - sed -i '1s/)/+noble)/' debian/changelog
+      - apt-get update
+      - dpkg-buildpackage -b --no-sign
+      - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
+      - cd ../..
       - tar xzf netxms_$V.orig.tar.gz -C BUILD-noble
       - cp -a netxms_$V.orig.tar.gz BUILD-noble/
       - cd BUILD-noble/netxms-$V
       - mkdir -p debian
       - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
       - cp -a ../../config ../../source ../../patches debian/
-      - cd debian && make DIST=noble && cd ..
+      - cd debian && make DIST=noble PROFILE=arm64 && cd ..
       - sed -i '1s/)/+noble)/' debian/changelog
-      - apt-get update
       - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
       - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
       - dpkg-buildpackage --no-sign
@@ -373,7 +404,8 @@ steps:
       source: DEBS/
       destination: /deb
       delete: true
-      extra: --verbose --chmod=Dg+w,Fg+w
+      # both pipelines share destination; excluded files are also protected from delete
+      extra: --verbose --chmod=Dg+w,Fg+w --exclude=*_amd64.deb --exclude=*_all.deb
     depends_on:
       - build-bookworm
       - build-trixie
@@ -402,8 +434,9 @@ trigger:
 
 depends_on:
   - build-amd64
+  - build-arm64
 ---
 kind: signature
-hmac: 937dd74944ce987de9f52247611bf2b0fc15f2dff442d3402e64a960d5b0427b
+hmac: 4cf62013625dc40f2f9fdcc7ee04bbe6825bcf7369d13896eed324d16405a186
 
 ...

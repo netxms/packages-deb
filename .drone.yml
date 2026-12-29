@@ -84,32 +84,6 @@ steps:
       - rm -rf BUILD-trixie
     depends_on:
       - build-bookworm
-  - name: build-resolute
-    image: ghcr.io/netxms/builder-deb:resolute
-    volumes:
-      - name: m2-repo-resolute
-        path: /m2-repo
-    commands:
-      - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
-      - mkdir -p BUILD-resolute
-      - tar xzf netxms_$V.orig.tar.gz -C BUILD-resolute
-      - cp -a netxms_$V.orig.tar.gz BUILD-resolute/
-      - cd BUILD-resolute/netxms-$V
-      - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
-      - cp -a ../../config ../../source ../../patches debian/
-      - cd debian && make DIST=resolute && cd ..
-      - sed -i '1s/)/+resolute)/' debian/changelog
-      - apt-get update
-      - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
-      - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
-      - dpkg-buildpackage --no-sign
-      - cd ../..
-      - mkdir -p DEBS/resolute
-      - mv BUILD-resolute/*.deb DEBS/resolute/
-      - rm -rf BUILD-resolute
-    depends_on:
-      - build-noble
   - name: build-jammy
     image: ghcr.io/netxms/builder-deb:jammy
     volumes:
@@ -162,6 +136,32 @@ steps:
       - rm -rf BUILD-noble
     depends_on:
       - build-jammy
+  - name: build-resolute
+    image: ghcr.io/netxms/builder-deb:resolute
+    volumes:
+      - name: m2-repo-resolute
+        path: /m2-repo
+    commands:
+      - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
+      - mkdir -p BUILD-resolute
+      - tar xzf netxms_$V.orig.tar.gz -C BUILD-resolute
+      - cp -a netxms_$V.orig.tar.gz BUILD-resolute/
+      - cd BUILD-resolute/netxms-$V
+      - mkdir -p debian
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
+      - cp -a ../../config ../../source ../../patches debian/
+      - cd debian && make DIST=resolute && cd ..
+      - sed -i '1s/)/+resolute)/' debian/changelog
+      - apt-get update
+      - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
+      - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
+      - dpkg-buildpackage --no-sign
+      - cd ../..
+      - mkdir -p DEBS/resolute
+      - mv BUILD-resolute/*.deb DEBS/resolute/
+      - rm -rf BUILD-resolute
+    depends_on:
+      - build-noble
   - name: upload
     image: ghcr.io/alkk/drone-rsync:latest
     settings:
@@ -291,40 +291,6 @@ steps:
       - rm -rf BUILD-trixie
     depends_on:
       - build-bookworm
-  - name: build-resolute
-    image: ghcr.io/netxms/builder-deb:resolute
-    volumes:
-      - name: m2-repo-resolute
-        path: /m2-repo
-    commands:
-      - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
-      - mkdir -p BUILD-resolute
-      # libnxmodbus is not published for arm64, so it is built and shipped together with NetXMS
-      - cp -a libmodbus BUILD-resolute/libnxmodbus
-      - cd BUILD-resolute/libnxmodbus
-      - sed -i '1s/)/+resolute)/' debian/changelog
-      - apt-get update
-      # unit tests depend on timing and fail randomly on loaded builder
-      - DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -b --no-sign
-      - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
-      - cd ../..
-      - tar xzf netxms_$V.orig.tar.gz -C BUILD-resolute
-      - cp -a netxms_$V.orig.tar.gz BUILD-resolute/
-      - cd BUILD-resolute/netxms-$V
-      - mkdir -p debian
-      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
-      - cp -a ../../config ../../source ../../patches debian/
-      - cd debian && make DIST=resolute PROFILE=arm64 && cd ..
-      - sed -i '1s/)/+resolute)/' debian/changelog
-      - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
-      - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
-      - dpkg-buildpackage --no-sign
-      - cd ../..
-      - mkdir -p DEBS/resolute
-      - mv BUILD-resolute/*.deb DEBS/resolute/
-      - rm -rf BUILD-resolute
-    depends_on:
-      - build-noble
   - name: build-jammy
     image: ghcr.io/netxms/builder-deb:jammy
     volumes:
@@ -393,6 +359,40 @@ steps:
       - rm -rf BUILD-noble
     depends_on:
       - build-jammy
+  - name: build-resolute
+    image: ghcr.io/netxms/builder-deb:resolute
+    volumes:
+      - name: m2-repo-resolute
+        path: /m2-repo
+    commands:
+      - V=$(head -1 changelog | cut -d'(' -f2 | cut -d'-' -f1)
+      - mkdir -p BUILD-resolute
+      # libnxmodbus is not published for arm64, so it is built and shipped together with NetXMS
+      - cp -a libmodbus BUILD-resolute/libnxmodbus
+      - cd BUILD-resolute/libnxmodbus
+      - sed -i '1s/)/+resolute)/' debian/changelog
+      - apt-get update
+      # unit tests depend on timing and fail randomly on loaded builder
+      - DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -b --no-sign
+      - apt-get install -y --no-install-recommends ../libnxmodbus_*.deb ../libnxmodbus-dev_*.deb
+      - cd ../..
+      - tar xzf netxms_$V.orig.tar.gz -C BUILD-resolute
+      - cp -a netxms_$V.orig.tar.gz BUILD-resolute/
+      - cd BUILD-resolute/netxms-$V
+      - mkdir -p debian
+      - cp -a ../../changelog ../../compat ../../copyright ../../docs ../../Makefile ../../control.m4 ../../rules.m4 ../../*.install ../../*.postinst ../../*.postrm ../../*.service ../../*.dirs ../../*.manpages ../../*.desktop ../../not-installed debian/
+      - cp -a ../../config ../../source ../../patches debian/
+      - cd debian && make DIST=resolute PROFILE=arm64 && cd ..
+      - sed -i '1s/)/+resolute)/' debian/changelog
+      - mk-build-deps -i -t 'apt-get -y --no-install-recommends'
+      - rm -f *-build-deps_*.deb *-build-deps_*.buildinfo *-build-deps_*.changes
+      - dpkg-buildpackage --no-sign
+      - cd ../..
+      - mkdir -p DEBS/resolute
+      - mv BUILD-resolute/*.deb DEBS/resolute/
+      - rm -rf BUILD-resolute
+    depends_on:
+      - build-noble
   - name: upload
     image: ghcr.io/alkk/drone-rsync:latest
     settings:
@@ -442,6 +442,6 @@ depends_on:
   - build-arm64
 ---
 kind: signature
-hmac: 901c967a5abe400a01ba7e424aa332ca0dab39a7cfedbca6b6fa2ecd21b6a500
+hmac: 7891b2343462adc72565cff0868578c4abd1645c408ac33616a0e9b15d13ce52
 
 ...
